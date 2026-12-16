@@ -4,6 +4,11 @@ export const EPK_PDF_URL = '/Matt_Silliman_EPK.pdf';
 
 export const pressLinks = [
   {
+    title: 'Bold Journey',
+    label: 'Meet Matt Silliman',
+    url: 'https://boldjourney.com/meet-matt-silliman',
+  },
+  {
     title: 'Shoutout Atlanta',
     label: 'Interview',
     url: 'https://shoutoutatlanta.com/meet-matt-silliman-advertising-executive-dj-and-event-producer/',
