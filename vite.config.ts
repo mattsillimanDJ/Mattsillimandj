@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WeddingsPage, weddingTitle, weddingDescription } from './src/components/WeddingsPage';
+import { VideosSection } from './src/components/VideosSection';
 import { artistBio, resolveArtistBio } from './src/content/artistBio';
 
   import { defineConfig } from 'vite';
@@ -109,6 +110,7 @@ import { artistBio, resolveArtistBio } from './src/content/artistBio';
               </div>
             </div>
           </section>
+          ${renderToStaticMarkup(createElement(VideosSection))}
           <section id="feed" class="bg-black px-6" style="padding-top: 5rem; padding-bottom: 1.5rem;">
             <div class="max-w-7xl mx-auto text-center">
               <h2 class="text-5xl tracking-tight mb-5">FEED</h2>

@@ -3,6 +3,7 @@
   import App from "./App.tsx";
   import "./index.css";
   import "./motion/motion.css";
+  import "./components/VideosSection.css";
 
   createRoot(document.getElementById("root")!).render(<App />);
   

@@ -115,6 +115,7 @@ export function Navigation({ activeSection }: NavigationProps) {
   const navItems = [
     { id: 'about', label: 'About' },
     { id: 'music-production', label: 'Production and Mixes' },
+    { id: 'videos', label: 'Videos' },
     { id: 'feed', label: 'Feed' },
     { id: 'feelgood-house', label: 'Feelgood House', page: 'feelgood' },
     { id: 'weddings', label: 'House Music Weddings', page: 'weddings' },

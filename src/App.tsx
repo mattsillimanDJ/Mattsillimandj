@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { CaptainsOfRevelry } from './components/CaptainsOfRevelry';
 import { MusicProduction } from './components/MusicProduction';
+import { VideosSection } from './components/VideosSection';
 import { Shows } from './components/Shows';
 import { Feed } from './components/Feed';
 import { Contact } from './components/Contact';
@@ -109,7 +110,7 @@ export default function App() {
     if (currentPage !== 'home') return;
 
     const handleScroll = () => {
-      const sections = ['hero', 'about', 'music-production', 'feed', 'shows', 'captains-of-revelry', 'contact'];
+      const sections = ['hero', 'about', 'music-production', 'videos', 'feed', 'shows', 'captains-of-revelry', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -203,6 +204,7 @@ export default function App() {
           items={['Decatur Bass', 'Bounce', 'Hot Mess', 'Hurt', 'Afterglow', 'Fade', 'Dropping Bombs']}
           duration={34}
         />
+        <VideosSection />
         <Feed />
         <Shows />
         <CaptainsOfRevelry />
