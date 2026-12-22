@@ -1,17 +1,32 @@
 import React, { useState } from 'react';
 
-const videos = [
+type Video = {
+  id: string;
+  title: string;
+  category: string;
+} & ({ provider: 'youtube'; imageSize: string } | { provider: 'drive'; poster: string });
+
+const videos: Video[] = [
   {
     id: 'LDb85I0DZQs',
     title: 'Click Clack',
     category: 'Featured music video',
+    provider: 'youtube',
     imageSize: 'maxresdefault',
   },
   {
     id: 'Uc0Iq-z35e8',
     title: 'Under the Lights',
     category: 'Music video',
+    provider: 'youtube',
     imageSize: 'maxresdefault',
+  },
+  {
+    id: '13edzSGdwSwo7iHABNP8xEyZG3woNMbQ6',
+    title: 'I Still Leave Room',
+    category: 'Music video',
+    provider: 'drive',
+    poster: '/i-still-leave-room.jpg',
   },
 ];
 
@@ -21,13 +36,21 @@ export function VideosSection() {
   const [playing, setPlaying] = useState<string | null>(null);
   const [featured, ...rest] = videos;
 
-  function videoCard(video: (typeof videos)[number], hero = false) {
+  function videoCard(video: Video, hero = false) {
+    const isYouTube = video.provider === 'youtube';
+    const watchUrl = isYouTube
+      ? youtubeWatch(video.id)
+      : `https://drive.google.com/file/d/${video.id}/view`;
+    const linkLabel = isYouTube ? 'Watch on YouTube' : 'Open video';
+    const embed = isYouTube
+      ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`
+      : `https://drive.google.com/file/d/${video.id}/preview`;
     return (
       <article className={`video-gallery__card${hero ? ' video-gallery__card--featured' : ''}`} key={video.id}>
         <div className="video-gallery__media">
           {playing === video.id ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}
+              src={embed}
               title={`${video.title} music video`}
               allow="autoplay; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
@@ -36,14 +59,14 @@ export function VideosSection() {
           ) : (
             <button type="button" onClick={() => setPlaying(video.id)} aria-label={`Play ${video.title}`}>
               <img
-                src={`https://i.ytimg.com/vi/${video.id}/${video.imageSize}.jpg`}
+                src={isYouTube ? `https://i.ytimg.com/vi/${video.id}/${video.imageSize}.jpg` : video.poster}
                 alt=""
                 width="1280"
                 height="720"
                 loading="lazy"
                 decoding="async"
                 onError={(event) => {
-                  if (!event.currentTarget.src.endsWith('/hqdefault.jpg')) {
+                  if (isYouTube && !event.currentTarget.src.endsWith('/hqdefault.jpg')) {
                     event.currentTarget.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
                   }
                 }}
@@ -59,8 +82,8 @@ export function VideosSection() {
             <p className="video-gallery__eyebrow">{video.category}</p>
             <h3>{video.title}</h3>
           </div>
-          <a href={youtubeWatch(video.id)} target="_blank" rel="noreferrer" aria-label={`Watch ${video.title} on YouTube`}>
-            Watch on YouTube <span aria-hidden="true">↗</span>
+          <a href={watchUrl} target="_blank" rel="noreferrer" aria-label={`${linkLabel}: ${video.title}`}>
+            {linkLabel} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </article>
